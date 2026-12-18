@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "{env:LOCAL_AI_OPENCODE_MODEL}",
+  "small_model": "{env:LOCAL_AI_OPENCODE_MODEL}",
+  "providers": {
+    "local": {
+      "name": "llama.cpp on RTX 3090",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:9931/v1",
+        "apiKey": "{env:LOCAL_AI_LLAMA_KEY}"
+      },
+      "models": {
+        "qwen": {
+          "modelID": "qwen3.8-27b",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 32768, "output": 4096 }
+        },
+        "qwen-64k": {
+          "modelID": "qwen3.8-27b",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 4096 }
+        },
+        "qwen-8k": {
+          "modelID": "qwen3.8-27b",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 8192, "output": 1536 }
+        }
+      }
+    }
+  },
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "local", "effect": "allow" }
+  ],
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "websearch", "resource": "*", "effect": "deny" }
+  ],
+  "tool_output": { "max_lines": 400, "max_bytes": 16000 }
+}

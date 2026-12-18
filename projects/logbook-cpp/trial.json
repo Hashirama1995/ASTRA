@@ -1,0 +1,467 @@
+{
+  "target": "logbook",
+  "stages": [
+    {
+      "id": "design",
+      "goal": "Запиши ARCHITECTURE.md с интерфейсами, структурой файлов, планом и граничными случаями. Пока без кода.",
+      "tests": 0,
+      "files": [
+        "ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "goal": "Создай CMakeLists.txt, каркас CLI и один тест CTest для --help. Неизвестная команда и пустой вызов должны давать ошибку.",
+      "tests": 1,
+      "files": [
+        "CMakeLists.txt"
+      ]
+    },
+    {
+      "id": "stats",
+      "goal": "Реализуй парсер и stats, добавь тесты валидных и испорченных строк.",
+      "tests": 3,
+      "files": []
+    },
+    {
+      "id": "ranking",
+      "goal": "Реализуй top, обработку N, проверку сортировки и сумм.",
+      "tests": 4,
+      "files": []
+    },
+    {
+      "id": "timeline",
+      "goal": "Реализуй timeline и тесты на границах корзин.",
+      "tests": 5,
+      "files": []
+    },
+    {
+      "id": "slow",
+      "goal": "Реализуй slow, стабильный порядок, сохранение сообщения и тесты.",
+      "tests": 6,
+      "files": []
+    },
+    {
+      "id": "incidents",
+      "goal": "Реализуй incidents с группировкой цепочек, тесты перестановок и дублей.",
+      "tests": 7,
+      "files": []
+    },
+    {
+      "id": "filters",
+      "goal": "Реализуй совместные фильтры для всех команд и строгую проверку аргументов. Доведи набор до 10 тестов.",
+      "tests": 10,
+      "files": []
+    },
+    {
+      "id": "scale",
+      "goal": "Проверь 64-битные суммы, эффективность и исключения, при необходимости оптимизируй. Добавь нагрузочный или граничный тест.",
+      "tests": 11,
+      "files": []
+    },
+    {
+      "id": "review",
+      "goal": "Проведи независимое ревью реализации по заданию. Пиши только REVIEW.md. Укажи реальные риски, файлы и проверки для них.",
+      "tests": 11,
+      "files": [
+        "REVIEW.md"
+      ]
+    },
+    {
+      "id": "release",
+      "goal": "Прочитай REVIEW.md, исправь подтверждённые дефекты, добавь регрессионный тест и README.md. Опиши оставшиеся ограничения.",
+      "tests": 12,
+      "files": [
+        "README.md"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "stage": "skeleton",
+      "args": [
+        "--help"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "logbook 1.0\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "skeleton",
+      "args": [],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "skeleton",
+      "args": [
+        "unknown"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "stats",
+      "args": [
+        "stats"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "valid=3 invalid=1 info=1 warn=1 error=1 total_ms=60 max_ms=30\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "stats",
+      "args": [
+        "stats"
+      ],
+      "stdin": "\n",
+      "repeat": 1,
+      "stdout": "valid=0 invalid=0 info=0 warn=0 error=0 total_ms=0 max_ms=0\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "stats",
+      "args": [
+        "stats"
+      ],
+      "stdin": "0|ERROR|a|0|\r\n-1|WARN|a|1|x\n1|WARN||0|\n0|info|b|1|\n2147483648|INFO|a|0|\n0|INFO|b|1000000001|\n1|INFO|a|2\n",
+      "repeat": 1,
+      "stdout": "valid=1 invalid=6 info=0 warn=0 error=1 total_ms=0 max_ms=0\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "ranking",
+      "args": [
+        "top",
+        "2"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "app|2|0|30\ndb|1|1|30\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "ranking",
+      "args": [
+        "top",
+        "1"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n1|INFO|db|1|\n",
+      "repeat": 1,
+      "stdout": "db|2|1|31\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "ranking",
+      "args": [
+        "top",
+        "0"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "ranking",
+      "args": [
+        "top",
+        "1001"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "timeline",
+      "args": [
+        "timeline",
+        "20"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "0|2|1|30\n20|1|0|10\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "timeline",
+      "args": [
+        "timeline",
+        "0"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "timeline",
+      "args": [
+        "timeline",
+        "60"
+      ],
+      "stdin": "bad\n",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "slow",
+      "args": [
+        "slow",
+        "20"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "0|ERROR|db|30|disk\n10|WARN|app|20|slow\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "slow",
+      "args": [
+        "slow",
+        "0"
+      ],
+      "stdin": "2|INFO|a|5|z\n001|INFO|B|005|x|y\n1|WARN|A|5|\n",
+      "repeat": 1,
+      "stdout": "1|INFO|B|5|x|y\n1|WARN|A|5|\n2|INFO|a|5|z\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "slow",
+      "args": [
+        "slow",
+        "+5"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "incidents",
+      "args": [
+        "incidents",
+        "5"
+      ],
+      "stdin": "10|ERROR|a|0|\n0|ERROR|b|1|\n0|ERROR|a|2|\n5|ERROR|a|4|\n16|ERROR|a|0|\n",
+      "repeat": 1,
+      "stdout": "a|0|10|3\nb|0|0|1\na|16|16|1\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "incidents",
+      "args": [
+        "incidents",
+        "0"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "db|0|0|2\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "incidents",
+      "args": [
+        "incidents",
+        "86401"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "stats",
+        "--to",
+        "20",
+        "--from",
+        "10",
+        "--service",
+        "app"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "valid=1 invalid=1 info=0 warn=1 error=0 total_ms=20 max_ms=20\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "top",
+        "1",
+        "--from",
+        "10",
+        "--to",
+        "10"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "slow",
+        "1",
+        "--service",
+        "db"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "0|ERROR|db|30|disk\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "timeline",
+        "10",
+        "--from",
+        "20"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "20|1|0|10\n",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "incidents",
+        "1",
+        "--service",
+        "app"
+      ],
+      "stdin": "20|INFO|app|10|hello\n0|ERROR|db|30|disk\n10|WARN|app|20|slow\nwrong\n",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "",
+      "code": 0
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "stats",
+        "--to",
+        "1",
+        "--from",
+        "2"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "stats",
+        "--to",
+        "1",
+        "--to",
+        "1"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "top",
+        "2",
+        "--service",
+        "@"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "stats",
+        "--from"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "stats",
+        "extra"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "filters",
+      "args": [
+        "slow",
+        "999999999999999999999999"
+      ],
+      "stdin": "",
+      "repeat": 1,
+      "stdout": "",
+      "stderr": "error: arguments\n",
+      "code": 2
+    },
+    {
+      "stage": "scale",
+      "args": [
+        "stats"
+      ],
+      "stdin": "0|INFO|svc|1000000000|x\n",
+      "repeat": 100000,
+      "stdout": "valid=100000 invalid=0 info=100000 warn=0 error=0 total_ms=100000000000000 max_ms=1000000000\n",
+      "stderr": "",
+      "code": 0
+    }
+  ]
+}

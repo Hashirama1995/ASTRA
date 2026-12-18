@@ -1,0 +1,22 @@
+[
+  {
+    "id": "requirements",
+    "task": "Составь короткий контракт функции count_words(text: str) -> int. Слово — непустой фрагмент между пробельными символами. Укажи три граничных примера, включая пустую строку.",
+    "contains": ["count_words"],
+    "cap": 420
+  },
+  {
+    "id": "solution",
+    "needs": ["requirements"],
+    "task": "Реализуй count_words на Python по контракту. Верни только исходный Python без Markdown и без вызовов. Используй одну строку return len(text.split()) внутри функции.",
+    "python": true,
+    "contains": ["def count_words", "return len(text.split())"],
+    "cap": 300
+  },
+  {
+    "id": "review",
+    "needs": ["requirements", "solution"],
+    "task": "Проследи работу count_words на трёх примерах из контракта, укажи результаты и сделай вывод. Это статический анализ. До 120 слов.",
+    "cap": 500
+  }
+]

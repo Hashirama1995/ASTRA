@@ -1,0 +1,2 @@
+# Preserve exact bytes for trial hashes, PowerShell encodings and fixtures.
+* -text
